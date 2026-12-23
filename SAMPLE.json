@@ -1,0 +1,46 @@
+{
+  "format": "nullworks-carbon-copy/1.0",
+  "created_at": "2026-12-23",
+  "scope": {
+    "source_provider": "Synthetic example",
+    "available_sources": [
+      "Invented example for demonstration"
+    ],
+    "unavailable_sources": [
+      "No actual user history"
+    ]
+  },
+  "authority": "CONTEXT_ONLY_NO_EXECUTION_AUTHORITY",
+  "entries": [
+    {
+      "id": "E001",
+      "category": "preferences",
+      "status": "USER_STATED",
+      "statement": "Use short explanations first, then offer detail.",
+      "source": "Synthetic statement, not a real person.",
+      "updated_at": "2026-12-23",
+      "sensitivity": "GENERAL"
+    },
+    {
+      "id": "E002",
+      "category": "humor",
+      "status": "OBSERVED_PATTERN",
+      "statement": "Enjoys harmless dry jokes about office printers.",
+      "source": "Synthetic example interaction.",
+      "updated_at": "2026-12-23",
+      "sensitivity": "GENERAL"
+    },
+    {
+      "id": "E003",
+      "category": "projects",
+      "status": "UNCERTAIN",
+      "statement": "A fictional garden planner may need a revised diagram; status not independently verified.",
+      "source": "Synthetic example.",
+      "updated_at": "unknown",
+      "sensitivity": "GENERAL"
+    }
+  ],
+  "gaps": [
+    "Demonstration only. No person or live project is represented."
+  ]
+}
