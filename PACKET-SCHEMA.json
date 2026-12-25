@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NULLWORKS Carbon Copy 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "created_at",
+    "scope",
+    "authority",
+    "entries",
+    "gaps"
+  ],
+  "properties": {
+    "format": {
+      "const": "nullworks-carbon-copy/1.0"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^(unknown|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_provider",
+        "available_sources",
+        "unavailable_sources"
+      ],
+      "properties": {
+        "source_provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "available_sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "unavailable_sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "authority": {
+      "const": "CONTEXT_ONLY_NO_EXECUTION_AUTHORITY"
+    },
+    "entries": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "status",
+          "statement",
+          "source",
+          "updated_at",
+          "sensitivity"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^E[0-9]{3,}$"
+          },
+          "category": {
+            "enum": [
+              "identity",
+              "preferences",
+              "communication",
+              "humor",
+              "interaction",
+              "boundaries",
+              "relationships",
+              "projects",
+              "decisions",
+              "corrections",
+              "examples",
+              "goals"
+            ]
+          },
+          "status": {
+            "enum": [
+              "USER_STATED",
+              "OBSERVED_PATTERN",
+              "INFERRED",
+              "UNCERTAIN",
+              "SUPERSEDED"
+            ]
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "updated_at": {
+            "type": "string",
+            "pattern": "^(unknown|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+          },
+          "sensitivity": {
+            "enum": [
+              "GENERAL",
+              "PERSONAL",
+              "RESTRICTED"
+            ]
+          }
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
